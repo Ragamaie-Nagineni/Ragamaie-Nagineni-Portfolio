@@ -1,4 +1,5 @@
-import { HashRouter, Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { HashRouter, Routes, Route, useLocation, useNavigate } from "react-router-dom";
 
 import Navbar from "./Navbar";
 import Hero from "./Hero";
@@ -13,16 +14,32 @@ import Contact from "./Contact";
 import ProjectDetails from "./ProjectDetails";
 
 import ProjectsPage from "../pages/ProjectsPage";
-
 import useScrollReveal from "../hooks/useScrollReveal";
 
 import "../styles/App.css";
 
-
-
 function HomePage() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const targetId = location.state?.scrollTo;
+    if (!targetId) return;
+
+    const timer = setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+      // Clear state so refresh/back doesn't re-scroll unexpectedly
+      navigate(".", { replace: true, state: null });
+    }, 60);
+
+    return () => clearTimeout(timer);
+  }, [location.state, navigate]);
+
   return (
-    <>
+    <main>
       <Hero />
       <About />
       <Education />
@@ -32,53 +49,45 @@ function HomePage() {
       <Extracurricular />
       <Resume />
       <Contact />
-    </>
+    </main>
   );
 }
 
-function App() {
+function AppContent() {
+  const location = useLocation();
 
-  useScrollReveal();
+  useScrollReveal(location.pathname);
+
+  useEffect(() => {
+    if (!location.state?.scrollTo) {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname, location.state]);
 
   return (
-
-    <HashRouter>
-
-      {/* <ScrollToTop /> */}
-
+    <div className="app-shell">
       <Navbar />
 
-      <Routes>
-
-        {/* HOME PAGE */}
-
-        <Route
-          path="/"
-          element={<HomePage />}
-        />
-
-        {/* ALL PROJECTS PAGE */}
-
-        <Route
-          path="/projects"
-          element={<ProjectsPage />}
-        />
-
-        {/* PROJECT DETAILS */}
-
-        <Route
-          path="/project/:id"
-          element={<ProjectDetails />}
-        />
-
-      </Routes>
+      <div className="app-main">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/project/:id" element={<ProjectDetails />} />
+        </Routes>
+      </div>
 
       <footer>
         © {new Date().getFullYear()} Ragamaie Nagineni. All Rights Reserved.
       </footer>
+    </div>
+  );
+}
 
+function App() {
+  return (
+    <HashRouter>
+      <AppContent />
     </HashRouter>
-
   );
 }
 

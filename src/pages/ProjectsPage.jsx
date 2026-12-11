@@ -1,93 +1,77 @@
-
-// src/pages/ProjectsPage.jsx
-
-import { FaLaptopCode } from "react-icons/fa";
+import { useState } from "react";
+import { FaLaptopCode, FaArrowLeft } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import { useEffect, useRef } from "react";
-import projects from "../data/projectsData";
 
+import projects from "../data/projectsData";
+import ProjectCard from "../components/ProjectCard";
 import "../styles/Projects.css";
 
+const FILTERS = [
+  { key: "all", label: "All Projects" },
+  { key: "web-cloud", label: "Web & Cloud" },
+  { key: "ml", label: "ML & Data Science" },
+  { key: "optimization", label: "Optimization & IoT" },
+];
+
+function matchesFilter(project, filterKey) {
+  if (filterKey === "all") return true;
+  const cat = (project.category || "").toLowerCase();
+  if (filterKey === "web-cloud") {
+    return cat.includes("full-stack") || cat.includes("cloud");
+  }
+  if (filterKey === "ml") {
+    return cat.includes("machine learning");
+  }
+  if (filterKey === "optimization") {
+    return cat.includes("optimization") || cat.includes("algorithms");
+  }
+  return true;
+}
+
 export default function ProjectsPage() {
-  const sectionsRef = useRef([]);
+  const [activeFilter, setActiveFilter] = useState("all");
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("reveal-visible");
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-
-    sectionsRef.current.forEach((el) => {
-      if (el) observer.observe(el);
-    });
-
-    window.scrollTo(0, 0);
-
-    return () => observer.disconnect();
-  }, []);
+  const filteredProjects = projects.filter((p) =>
+    matchesFilter(p, activeFilter)
+  );
 
   return (
-    <section
-      className="reveal projects-page"
-      ref={(el) => (sectionsRef.current[0] = el)}
-    >
+    <section className="reveal projects-page">
       <div className="projects-page-container">
+        <div className="projects-page-top">
+          <Link to="/" className="back-link">
+            <FaArrowLeft aria-hidden="true" /> Back to Home
+          </Link>
+        </div>
+
         <h2 className="reveal">
-          <FaLaptopCode /> All Projects
+          <FaLaptopCode aria-hidden="true" /> All Projects
         </h2>
 
-        <div className="projects-grid">
-          {projects.map((p, index) => (
-            <div
-              className="project-card reveal"
-              key={p.id}
-              ref={(el) => (sectionsRef.current[index + 1] = el)}
+        <p className="projects-page-intro">
+          A collection of my projects across full-stack development, cloud
+          security, optimization algorithms, and machine learning.
+        </p>
+
+        <div className="filter-bar" role="tablist" aria-label="Filter projects">
+          {FILTERS.map((f) => (
+            <button
+              key={f.key}
+              type="button"
+              role="tab"
+              aria-selected={activeFilter === f.key}
+              className={`filter-btn ${activeFilter === f.key ? "active" : ""}`}
+              onClick={() => setActiveFilter(f.key)}
             >
-              <h3>{p.title}</h3>
-
-              <h4>Overview</h4>
-
-              <p className="description">{p.shortDescription}</p>
-
-              {/* FEATURES */}
-              {/*
-              <h4>Features</h4>
-
-              <ul className="feature-list">
-                {p.features.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-              */}
-
-              <h4>Tech Stack</h4>
-
-              <div className="tech-stack">
-                {p.tech.map((t) => (
-                  <span key={t} className="badge">
-                    {t}
-                  </span>
-                ))}
-              </div>
-
-              <Link to={`/project/${p.id}`} className="project-link">
-                View project →
-              </Link>
-            </div>
+              {f.label}
+            </button>
           ))}
         </div>
 
-        {/* BACK BUTTON */}
-        <div className="view-all-container">
-          <Link to="/" className="view-all-btn">
-            ← Back to Home
-          </Link>
+        <div className="projects-grid">
+          {filteredProjects.map((project, index) => (
+            <ProjectCard key={project.id} project={project} index={index} />
+          ))}
         </div>
       </div>
     </section>

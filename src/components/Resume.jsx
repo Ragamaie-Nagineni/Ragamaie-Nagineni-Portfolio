@@ -1,33 +1,40 @@
-// src/components/Resume.jsx
+import { FaFileAlt, FaDownload, FaExternalLinkAlt } from "react-icons/fa";
 
 export default function Resume() {
+  const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;
+
   return (
     <section id="resume" className="reveal">
-
       <h2 className="reveal">
-        Resume
+        <FaFileAlt aria-hidden="true" /> Resume
       </h2>
 
       <div className="resume-box">
-
-        <h3>
-          Want to know more about my work?
-        </h3>
+        <h3>Want to know more about my work?</h3>
 
         <p>
-          You can view or download my resume to get a detailed overview of my
-          skills, projects, and academic background.
+          View or download my resume for a complete overview of my education,
+          technical skills, and projects.
         </p>
 
-        <a
-          href={`${import.meta.env.BASE_URL}Resume.pdf`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="resume-btn"
-        >
-          View Resume →
-        </a>
+        <div className="resume-actions">
+          <a
+            href={resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="resume-btn"
+          >
+            View Resume <FaExternalLinkAlt aria-hidden="true" size={13} />
+          </a>
 
+          <a
+            href={resumeUrl}
+            download="Ragamaie_Nagineni_Resume.pdf"
+            className="resume-btn-outline"
+          >
+            <FaDownload aria-hidden="true" /> Download PDF
+          </a>
+        </div>
       </div>
     </section>
   );
