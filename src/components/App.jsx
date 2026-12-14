@@ -8,6 +8,7 @@ import Education from "./Education";
 import Skills from "./Skills";
 import Experience from "./Experience";
 import Projects from "./Projects";
+import Achievements from "./Achievements";
 import Extracurricular from "./Extracurricular";
 import Resume from "./Resume";
 import Contact from "./Contact";
@@ -46,6 +47,7 @@ function HomePage() {
       <Skills />
       <Experience />
       <Projects />
+      <Achievements />
       <Extracurricular />
       <Resume />
       <Contact />

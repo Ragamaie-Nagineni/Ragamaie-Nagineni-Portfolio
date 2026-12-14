@@ -4,29 +4,24 @@ const projects = [
   {
     id: "devlens",
     category: "Full-Stack & AI Tooling",
-    title: "DevLens – AI-Powered Repository Visualization Platform",
+    title: "DeVLens – AI-Powered Repository Visualization Platform",
     shortDescription:
-      "A full-stack developer platform that visualizes repository relationships and enables AI-powered code understanding.",
+      "A full-stack developer platform that visualizes repository relationships, performs impact analysis, and enables AI-powered code understanding.",
     detailedDescription: `
-DevLens is an AI-powered developer productivity platform designed to help
-developers understand complex repositories faster through intelligent
-visualization and impact analysis.
+DeVLens is an AI-powered developer intelligence platform designed to help
+developers understand complex repositories faster through dependency graphs
+and impact analysis.
 
-The platform analyzes project structures, relationships between files,
-dependencies, modules, and code flows to provide a visual understanding
-of software architecture.
-
-It also integrates AI-assisted repository exploration, helping users
-understand unfamiliar codebases efficiently. The project focuses on
-developer tooling, scalable architecture visualization, and intelligent
-repository insights.
+The platform clones or extracts repositories, parses AST structures, maps
+relationships between files and modules, and provides an interactive file
+explorer alongside semantic search and AI-assisted repository chat.
     `,
     features: [
-      "Repository structure visualization",
-      "Dependency relationship mapping",
-      "AI-powered code understanding",
-      "Impact analysis system",
-      "Interactive developer dashboard",
+      "Repository structure & dependency graph visualization",
+      "AST-based entity & relationship mapping",
+      "AI-powered repository Q&A and code understanding",
+      "Change impact analysis system",
+      "Interactive file explorer & developer dashboard",
     ],
     tech: [
       "React",
@@ -36,39 +31,108 @@ repository insights.
       "JavaScript",
       "AI APIs",
     ],
-    github: "https://github.com/Ragamaie-Nagineni/DevLens",
+    github: "https://github.com/Ragamaie-Nagineni/DeVLens",
+    images: [],
+  },
+
+  {
+    id: "water-pump-digital-twin",
+    category: "IoT Digital Twin & Predictive ML",
+    title: "Industrial Water Pump Digital Twin & Predictive Maintenance (OPC-UA)",
+    shortDescription:
+      "End-to-end cyber-physical Digital Twin streaming Arduino Uno R4 telemetry over MQTT with physics-informed Random Forest diagnostics and OPC-UA SCADA integration.",
+    detailedDescription: `
+An end-to-end cyber-physical Digital Twin system for industrial water pump
+monitoring. Historical or live sensor telemetry streams over USB Serial to
+an Arduino Uno R4 WiFi edge gateway, which actuates alert LEDs and
+publishes structured JSON telemetry over MQTT.
+
+The Digital Twin core engine consumes MQTT streams, computes physics-informed
+features (thermal gradient, hydraulic shaft power, mechanical overstrain),
+runs multi-stage Random Forest diagnostics and Remaining Useful Life (RUL)
+regression, persists logs in SQLite, and exposes live nodes via an active
+OPC-UA server for SCADA integration.
+    `,
+    features: [
+      "Arduino Uno R4 WiFi edge gateway with serial-to-MQTT telemetry",
+      "Physics-informed feature engineering (thermal gradient, shaft power, overstrain)",
+      "Binary fault detection & multi-class failure mode Random Forest classifiers",
+      "Remaining Useful Life (RUL) regression with EMA smoothing",
+      "Live OPC-UA server (asyncua) & SQLite persistent logging",
+    ],
+    tech: [
+      "Python",
+      "Arduino Uno R4",
+      "MQTT",
+      "Scikit-learn",
+      "OPC-UA",
+      "SQLite",
+    ],
+    github: "https://github.com/Ragamaie-Nagineni/water-pump-digital-twin-opcua",
+    images: [],
+  },
+
+  {
+    id: "drakz",
+    category: "Full-Stack & FinTech AI",
+    title: "DRAKZ – Modular Financial Ecosystem & AI Advisory Platform",
+    shortDescription:
+      "Full-stack financial management platform combining asset, insurance, property, and expense tracking with AI-driven advisory and advisor dashboards.",
+    detailedDescription: `
+DRAKZ is a modular full-stack personal finance ecosystem offering centralized
+tracking for investments, insurance policies, real estate properties, and
+everyday expenses alongside real-time market insights.
+
+It includes an AI-powered financial advisory chatbot, JWT-based authentication,
+an Advisor Hub for expert consultations, and client reporting pages with
+searchable analytics and branded PDF exports.
+    `,
+    features: [
+      "AI-powered financial chatbot & personalized planning recommendations",
+      "Investment, insurance, property & expense analytics dashboards",
+      "Advisor Hub with profile management & searchable client reports",
+      "Client financial report PDF export",
+      "JWT authentication & modular REST backend",
+    ],
+    tech: [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Python",
+      "JWT",
+      "Docker",
+    ],
+    github: "https://github.com/Krishna-ctrl1/DRAKZ-1",
     images: [],
   },
 
   {
     id: "iot-fog-cloud-scheduler",
-    category: "Cloud & Distributed Systems",
+    category: "Cloud & Edge Optimization",
     title:
-      "IoT Fog Cloud Energy-Aware Task Offloading and Scheduling using iFogSim",
+      "Energy & Network-Aware Task Offloading in 5G Vehicular Edge Computing (MOAOA / iFogSim)",
     shortDescription:
-      "Simulation-based implementation of energy-aware task scheduling and network-aware cloud optimization in IoT-Fog-Cloud environments.",
+      "Simulation-based implementation of energy-aware task offloading and network-aware scheduling in 5G Vehicular Edge and IoT-Fog-Cloud environments.",
     detailedDescription: `
-This project focuses on optimizing task scheduling and resource allocation
-within IoT-Fog-Cloud environments using the iFogSim simulation framework.
+This project focuses on optimizing task offloading and resource scheduling
+across 5G Vehicular Edge and IoT-Fog-Cloud architectures using iFogSim
+and multi-objective optimization (MOAOA).
 
-The system implements energy-aware task offloading and network-aware
-cloud scheduling mechanisms to reduce latency, improve energy efficiency,
-and enhance overall resource utilization.
-
-The project evaluates different scheduling strategies and analyzes
-their impact on distributed IoT infrastructures through simulation-based
-performance metrics.
+The system evaluates energy-aware task offloading and network-aware cloud
+scheduling policies to minimize end-to-end latency, improve energy
+efficiency, and balance distributed edge/cloud utilization.
     `,
     features: [
-      "Energy-aware task scheduling",
-      "Network-aware optimization",
-      "Cloud-Fog-IoT integration",
-      "Simulation using iFogSim",
-      "Performance evaluation metrics",
+      "Energy-aware task offloading in 5G vehicular edge networks",
+      "Network-aware cloud & fog scheduling",
+      "Multi-objective optimization (MOAOA)",
+      "Simulation & benchmarking using iFogSim",
+      "Latency and resource utilization metrics",
     ],
-    tech: ["Java", "iFogSim", "Cloud Computing", "IoT"],
+    tech: ["Java", "iFogSim", "5G Edge Computing", "Cloud Computing", "IoT"],
     github:
-      "https://github.com/Ragamaie-Nagineni/IoT-Fog-Cloud-energy-aware-task-offloading-and-network-aware-scheduling-using-iFogSim",
+      "https://github.com/Ragamaie-Nagineni/Energy-and-Network-Aware-Task-Offloading-in-5G-Vehicular-Edge-Computing-Using-MOAOA.",
     images: [],
   },
 

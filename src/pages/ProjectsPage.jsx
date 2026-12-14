@@ -20,10 +20,14 @@ function matchesFilter(project, filterKey) {
     return cat.includes("full-stack") || cat.includes("cloud");
   }
   if (filterKey === "ml") {
-    return cat.includes("machine learning");
+    return cat.includes("machine learning") || cat.includes("predictive ml");
   }
   if (filterKey === "optimization") {
-    return cat.includes("optimization") || cat.includes("algorithms");
+    return (
+      cat.includes("optimization") ||
+      cat.includes("algorithms") ||
+      cat.includes("iot")
+    );
   }
   return true;
 }
@@ -49,8 +53,8 @@ export default function ProjectsPage() {
         </h2>
 
         <p className="projects-page-intro">
-          A collection of my projects across full-stack development, cloud
-          security, optimization algorithms, and machine learning.
+          A collection of my projects across full-stack development, IoT digital
+          twins, cloud security, optimization algorithms, and machine learning.
         </p>
 
         <div className="filter-bar" role="tablist" aria-label="Filter projects">
